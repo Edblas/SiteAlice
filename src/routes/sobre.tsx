@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/library";
 import { SectionLabel } from "@/components/editorial";
-import portrait from "@/assets/portrait.jpeg.asset.json";
+import portrait from "@/assets/portrait.jpeg";
 export const Route = createFileRoute("/sobre")({
   head: () =>
     pageHead(
@@ -16,7 +16,7 @@ function About() {
       <SectionLabel number="A AUTORA">ALICE PETRECCA</SectionLabel>
       <div className="about-home">
         <div className="about-photo">
-          <img src={portrait.url} alt="Retrato artístico de Alice Petrecca diante do mar" />
+          <img src={portrait} alt="Retrato artístico de Alice Petrecca diante do mar" />
         </div>
         <div className="about-copy">
           <h1>

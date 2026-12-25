@@ -1,22 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQueries, useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { categories, pageHead, publicationsOptions } from "@/lib/library";
-import { LibraryError, MissingText, PublicationList, SectionLabel } from "@/components/editorial";
+import {
+  LibraryError,
+  MissingText,
+  PublicationCarousel,
+  PublicationList,
+  SectionLabel,
+} from "@/components/editorial";
 const searchSchema = z.object({
   q: z.string().optional(),
-  category: z.string().optional(),
   page: z.number().optional(),
 });
 export const Route = createFileRoute("/arquivo")({
   validateSearch: searchSchema,
   loaderDeps: ({ search }) => ({
     q: search.q ?? "",
-    category: search.category ?? "",
     page: Math.max(1, Math.floor(search.page ?? 1)),
   }),
   loader: ({ context, deps }) =>
-    context.queryClient.ensureQueryData(publicationsOptions(deps.category, deps.q, deps.page)),
+    deps.q
+      ? context.queryClient.ensureQueryData(publicationsOptions("", deps.q, deps.page))
+      : Promise.all(
+          categories.map((c) => context.queryClient.ensureQueryData(publicationsOptions(c.id))),
+        ),
   head: () =>
     pageHead(
       "Arquivo literário",
@@ -29,10 +37,8 @@ export const Route = createFileRoute("/arquivo")({
 function Archive() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
+  const q = (search.q ?? "").trim();
   const page = Math.max(1, Math.floor(search.page ?? 1));
-  const { data } = useSuspenseQuery(
-    publicationsOptions(search.category ?? "", search.q ?? "", page),
-  );
   return (
     <main className="archive-page section-wrap">
       <SectionLabel number="ÍNDICE">O ACERVO PARTICULAR</SectionLabel>
@@ -41,25 +47,6 @@ function Archive() {
       </h1>
       <p className="page-intro">Todas as palavras que encontraram um lugar para ficar.</p>
       <div className="archive-controls">
-        <nav aria-label="Filtrar por categoria">
-          <Link
-            to="/arquivo"
-            search={{ q: search.q }}
-            className={!search.category ? "selected" : ""}
-          >
-            Todos
-          </Link>
-          {categories.map((c) => (
-            <Link
-              to="/arquivo"
-              key={c.id}
-              search={{ category: c.id, q: search.q }}
-              className={search.category === c.id ? "selected" : ""}
-            >
-              {c.name}
-            </Link>
-          ))}
-        </nav>
         <label className="search-box">
           <span className="sr-only">Buscar no acervo</span>
           <input
@@ -70,7 +57,7 @@ function Archive() {
             onChange={(e) =>
               navigate({
                 to: ".",
-                search: { ...search, q: e.target.value || undefined, page: 1 },
+                search: { q: e.target.value || undefined, page: 1 },
                 replace: true,
               })
             }
@@ -78,6 +65,27 @@ function Archive() {
           <span aria-hidden="true">⌕</span>
         </label>
       </div>
+      {q ? <ArchiveSearch q={q} page={page} /> : <ArchiveRows />}
+    </main>
+  );
+}
+function ArchiveRows() {
+  const results = useSuspenseQueries({
+    queries: categories.map((c) => publicationsOptions(c.id)),
+  });
+  return (
+    <div className="archive-rows">
+      {categories.map((c, i) => (
+        <PublicationCarousel key={c.id} category={c} items={results[i].data.items} />
+      ))}
+    </div>
+  );
+}
+function ArchiveSearch({ q, page }: { q: string; page: number }) {
+  const search = Route.useSearch();
+  const { data } = useSuspenseQuery(publicationsOptions("", q, page));
+  return (
+    <>
       <div className="archive-count">
         {data.count} {data.count === 1 ? "TEXTO" : "TEXTOS"} · DO MAIS RECENTE AO MAIS ANTIGO
       </div>
@@ -88,22 +96,22 @@ function Archive() {
           <h2>Nenhuma palavra por aqui.</h2>
           <p>Tente outra busca ou explore todas as categorias.</p>
           <Link to="/arquivo" className="text-link">
-            Limpar filtros ↗
+            Limpar busca ↗
           </Link>
         </div>
       )}
       <div className="pagination">
         {page > 1 && (
-          <Link to="/arquivo" search={{ ...search, page: page - 1 }}>
+          <Link to="/arquivo" search={{ q: search.q, page: page - 1 }}>
             ← Página anterior
           </Link>
         )}
         {data.count > page * 12 && (
-          <Link to="/arquivo" search={{ ...search, page: page + 1 }}>
+          <Link to="/arquivo" search={{ q: search.q, page: page + 1 }}>
             Próxima página →
           </Link>
         )}
       </div>
-    </main>
+    </>
   );
 }

@@ -762,6 +762,110 @@ img {
   padding-top: 35px;
   font-size: 16px;
 }
+.archive-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+  padding-top: 6px;
+}
+.carousel {
+  min-width: 0;
+}
+.carousel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 13px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.carousel-head h2 {
+  font-size: 30px;
+  letter-spacing: -0.4px;
+}
+.carousel-head .text-link {
+  font-size: 9px;
+}
+.carousel-wrap {
+  position: relative;
+}
+.carousel-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-card {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  width: 316px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 25px 23px 23px;
+  transition: border-color 0.3s;
+}
+.carousel-card:hover {
+  border-color: var(--rose);
+}
+.carousel-card h3 {
+  font-size: 27px;
+  margin: 13px 0;
+}
+.carousel-card > p {
+  font-size: 16px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.carousel-card small {
+  font:
+    8px "Inter",
+    sans-serif;
+  color: var(--muted-foreground);
+  margin-top: 16px;
+}
+.carousel-card .text-link {
+  margin-top: 20px;
+}
+.carousel-empty {
+  font-size: 16px;
+  color: var(--muted-foreground);
+  padding: 12px 0;
+}
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--rose);
+  font-size: 20px;
+  line-height: 1;
+}
+.carousel-arrow.prev {
+  left: -21px;
+}
+.carousel-arrow.next {
+  right: -21px;
+}
 .reading-page {
   max-width: 780px;
   margin: auto;
@@ -1444,6 +1548,32 @@ main {
   }
   .empty-state h1 {
     font-size: 39px;
+  }
+}
+@media (max-width: 1000px) {
+  .carousel-card {
+    width: 288px;
+  }
+}
+@media (max-width: 700px) {
+  .archive-rows {
+    gap: 42px;
+  }
+  .carousel-head h2 {
+    font-size: 24px;
+  }
+  .carousel-track {
+    gap: 14px;
+  }
+  .carousel-card {
+    width: 262px;
+    padding: 22px 20px 20px;
+  }
+  .carousel-card h3 {
+    font-size: 24px;
+  }
+  .carousel-arrow {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

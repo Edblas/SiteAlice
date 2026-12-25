@@ -2,10 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { categories, categoryName, dateLabel, pageHead, publicationsOptions } from "@/lib/library";
 import { SectionLabel, TextLink, LibraryError, MissingText } from "@/components/editorial";
-import still from "@/assets/literary-still.png.asset.json";
-import portrait from "@/assets/portrait.jpeg.asset.json";
-import mountains from "@/assets/mountains.jpeg.asset.json";
-import evening from "@/assets/evening.jpeg.asset.json";
+import still from "@/assets/literary-still.png";
+import portrait from "@/assets/portrait.jpeg";
+import mountains from "@/assets/mountains.jpeg";
+import evening from "@/assets/evening.jpeg";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
@@ -29,7 +29,7 @@ function Home() {
         </div>
         <div className="hero-image">
           <img
-            src={still.url}
+            src={still}
             alt="Rosa vinho sobre um livro antigo, iluminada por uma vela"
             fetchPriority="high"
           />
@@ -74,7 +74,7 @@ function Home() {
             <article className="featured-publication">
               <Link to="/texto/$slug" params={{ slug: featured.slug }} className="feature-photo">
                 <img
-                  src={evening.url}
+                  src={evening}
                   alt="Uma pausa diante da cidade ao anoitecer"
                   loading="lazy"
                 />
@@ -135,8 +135,8 @@ function Home() {
               to="/categoria/$category"
               params={{ category: c.id }}
             >
-              {i === 0 && <img src={still.url} alt="" loading="lazy" />}
-              {i === 2 && <img src={mountains.url} alt="" loading="lazy" />}
+              {i === 0 && <img src={still} alt="" loading="lazy" />}
+              {i === 2 && <img src={mountains} alt="" loading="lazy" />}
               <div>
                 <span className="eyebrow">
                   0{i + 1} / {c.name.toUpperCase()}
@@ -154,7 +154,7 @@ function Home() {
       <section className="about-home section-wrap">
         <div className="about-photo">
           <img
-            src={portrait.url}
+            src={portrait}
             alt="Retrato artístico de Alice Petrecca diante do mar"
             loading="lazy"
           />

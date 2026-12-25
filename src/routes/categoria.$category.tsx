@@ -32,7 +32,7 @@ function Category() {
       {!data.items.length && (
         <div className="empty-state">Esta estante aguarda suas primeiras palavras.</div>
       )}
-      <Link to="/arquivo" search={{ category }} className="text-link">
+      <Link to="/arquivo" className="text-link">
         Explorar a estante completa ↗
       </Link>
     </main>

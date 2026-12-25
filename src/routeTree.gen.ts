@@ -10,9 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ArquivoRouteImport } from './routes/arquivo'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as CategoriaCategoryRouteImport } from './routes/categoria.$category'
 import { Route as TextoSlugRouteImport } from './routes/texto.$slug'
@@ -22,19 +20,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ArquivoRoute = ArquivoRouteImport.update({
   id: '/arquivo',
   path: '/arquivo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SobreRoute = SobreRouteImport.update({
@@ -55,18 +43,14 @@ const TextoSlugRoute = TextoSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/arquivo': typeof ArquivoRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
   '/categoria/$category': typeof CategoriaCategoryRoute
   '/texto/$slug': typeof TextoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/arquivo': typeof ArquivoRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
   '/categoria/$category': typeof CategoriaCategoryRoute
   '/texto/$slug': typeof TextoSlugRoute
@@ -74,9 +58,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/arquivo': typeof ArquivoRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
   '/categoria/$category': typeof CategoriaCategoryRoute
   '/texto/$slug': typeof TextoSlugRoute
@@ -84,28 +66,13 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/admin'
-    | '/arquivo'
-    | '/reset-password'
-    | '/sobre'
-    | '/categoria/$category'
-    | '/texto/$slug'
+    '/' | '/arquivo' | '/sobre' | '/categoria/$category' | '/texto/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/admin'
-    | '/arquivo'
-    | '/reset-password'
-    | '/sobre'
-    | '/categoria/$category'
-    | '/texto/$slug'
+  to: '/' | '/arquivo' | '/sobre' | '/categoria/$category' | '/texto/$slug'
   id:
     | '__root__'
     | '/'
-    | '/admin'
     | '/arquivo'
-    | '/reset-password'
     | '/sobre'
     | '/categoria/$category'
     | '/texto/$slug'
@@ -113,9 +80,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
   ArquivoRoute: typeof ArquivoRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
   SobreRoute: typeof SobreRoute
   CategoriaCategoryRoute: typeof CategoriaCategoryRoute
   TextoSlugRoute: typeof TextoSlugRoute
@@ -130,25 +95,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/arquivo': {
       id: '/arquivo'
       path: '/arquivo'
       fullPath: '/arquivo'
       preLoaderRoute: typeof ArquivoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sobre': {
@@ -177,9 +128,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
   ArquivoRoute: ArquivoRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
   SobreRoute: SobreRoute,
   CategoriaCategoryRoute: CategoriaCategoryRoute,
   TextoSlugRoute: TextoSlugRoute,

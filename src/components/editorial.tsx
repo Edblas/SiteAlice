@@ -1,7 +1,16 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { categories, categoryName, dateLabel } from "@/lib/library";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+export type PublicationItem = {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  published_at: string;
+  is_demo: boolean;
+};
 export function Header() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
@@ -65,7 +74,6 @@ export function Footer() {
       <span className="ornament">✦</span>
       <div className="footer-right">
         <Link to="/arquivo">Explorar o acervo ↗</Link>
-        <Link to="/admin">Área da autora</Link>
         <small>© {new Date().getFullYear()} Alice Petrecca</small>
       </div>
     </footer>
@@ -103,19 +111,7 @@ export function TextLink({
     </Link>
   );
 }
-export function PublicationList({
-  items,
-}: {
-  items: {
-    id: string;
-    slug: string;
-    title: string;
-    category: string;
-    excerpt: string;
-    published_at: string;
-    is_demo: boolean;
-  }[];
-}) {
+export function PublicationList({ items }: { items: PublicationItem[] }) {
   return (
     <div className="publication-list">
       {items.map((p, i) => (
@@ -138,6 +134,71 @@ export function PublicationList({
         </article>
       ))}
     </div>
+  );
+}
+export function PublicationCarousel({
+  category,
+  items,
+}: {
+  category: { id: string; name: string };
+  items: PublicationItem[];
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const slide = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollBy({ left: direction * track.clientWidth * 0.85, behavior: "smooth" });
+  };
+  return (
+    <section className="carousel" aria-label={category.name}>
+      <div className="carousel-head">
+        <h2>{category.name}</h2>
+        <Link className="text-link" to="/categoria/$category" params={{ category: category.id }}>
+          Ver tudo
+          <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
+      {items.length ? (
+        <div className="carousel-wrap">
+          <button
+            type="button"
+            className="carousel-arrow prev"
+            aria-label="Rolar para a esquerda"
+            onClick={() => slide(-1)}
+          >
+            ‹
+          </button>
+          <div className="carousel-track" ref={trackRef}>
+            {items.map((p, i) => (
+              <article key={p.id} className="carousel-card">
+                <span className="entry-number">{String(i + 1).padStart(2, "0")}</span>
+                <h3>
+                  <Link to="/texto/$slug" params={{ slug: p.slug }}>
+                    {p.title}
+                  </Link>
+                </h3>
+                <p>{p.excerpt}</p>
+                <small>
+                  {dateLabel(p.published_at)}
+                  {p.is_demo && <span className="demo-tag"> · demonstração</span>}
+                </small>
+                <TextLink slug={p.slug}>Ler</TextLink>
+              </article>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="carousel-arrow next"
+            aria-label="Rolar para a direita"
+            onClick={() => slide(1)}
+          >
+            ›
+          </button>
+        </div>
+      ) : (
+        <p className="carousel-empty">Ainda não há textos publicados nesta categoria.</p>
+      )}
+    </section>
   );
 }
 export function LibraryError() {
