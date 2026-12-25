@@ -15,6 +15,102 @@ export type LocalPublication = {
 
 export const publications: LocalPublication[] = [
   {
+    id: "00000000-0000-4000-8000-000000000008",
+    slug: "o-futuro-que-nao-chegou-a-ser-nosso",
+    title: "O futuro que não chegou a ser nosso",
+    category: "poemas",
+    content:
+      "Você ainda se lembra da nossa história?\n\n" +
+      "Daquelas promessas que fazíamos sem imaginar que um dia precisaríamos aprender a viver sem elas?\n\n" +
+      "Houve um tempo em que eu acreditava que o mundo terminava onde começava você. Que não existiria distância capaz de nos separar, nem tempo suficiente para apagar o que jurávamos ser eterno.\n\n" +
+      "É estranho pensar que um dia fomos o futuro um do outro e hoje somos apenas duas pessoas tentando não se lembrar demais.\n\n" +
+      "Depois que parti, não olhei para trás. Não porque tivesse deixado de sentir, mas porque sabia que, se olhasse, talvez encontrasse motivos para ficar.\n\n" +
+      "E eu já não podia mais ficar.\n\n" +
+      "Espero que quem vier depois de mim saiba amar as partes de você que eu não soube compreender. Que tenha mais delicadeza onde me faltou maturidade, mais paciência onde deixei feridas, e que nunca precise aprender a perder você.\n\n" +
+      "Não desejo que me substitua. Desejo apenas que não precise sentir o que um dia fiz você sentir.\n\n" +
+      "Quanto a mim, confesso que a ausência foi menos gentil do que eu havia imaginado. Há dias em que ainda me surpreendo procurando você em lugares onde já não existe razão para procurar.\n\n" +
+      "Eu também acreditei que seria para sempre. Também imaginei uma vida inteira, uma casa, os mesmos domingos, o envelhecimento compartilhado e um mundo inteiro que não precisasse de mais ninguém além de nós.\n\n" +
+      "Mas crescer talvez seja descobrir que nem toda promessa sobrevive ao tempo. E que algumas histórias não terminam por falta de amor, mas porque o amor, sozinho, não conseguiu mantê-las vivas.\n\n" +
+      "Sei que um dia você será feliz novamente. Talvez mais feliz do que foi comigo. Talvez encontre alguém que consiga oferecer tudo aquilo que minhas mãos não souberam guardar.\n\n" +
+      "E eu espero, sinceramente, que essa pessoa permaneça.\n\n" +
+      "Porque, apesar de tudo, não me arrependo de ter conhecido você. Só lamento que a nossa eternidade tenha durado tão pouco.\n\n" +
+      "Ainda penso naquele futuro. Naquele nós que parecia tão inevitável. Na vida que, por algum tempo, tive a ousadia de chamar de nossa.\n\n" +
+      "E, se pudesse escolher novamente, talvez ainda desejasse o mesmo:\n\n" +
+      "Não uma vida em que eu precisasse aprender a viver sem você, mas uma em que, até o último dos nossos dias, ainda fôssemos nós dois.",
+    excerpt:
+      "Ainda penso naquele futuro. Naquele nós que parecia tão inevitável. Na vida que, por algum tempo, tive a ousadia de chamar de nossa.",
+    cover_url: null,
+    published_at: "2026-12-25T00:00:00.000Z",
+    is_demo: false,
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000007",
+    slug: "se-voce-ainda-me-ouve",
+    title: "Se Você Ainda Me Ouve",
+    category: "poemas",
+    content:
+      "No silêncio, ninguém responde,\n" +
+      "mas, ainda assim, eu ouço a sua voz.\n" +
+      "E se você simplesmente viesse,\n" +
+      "se me envolvesse nos braços\n" +
+      "e me permitisse descansar de mim?\n\n" +
+      "As lágrimas caem…\n" +
+      "e eu já não tento impedi-las.\n" +
+      "Deixo que escorram,\n" +
+      "como se pudessem levar consigo\n" +
+      "tudo aquilo que não consigo dizer.\n\n" +
+      "A escuridão se aproxima,\n" +
+      "e está cada vez mais difícil permanecer de pé.\n" +
+      "Há dias em que até respirar parece exigir coragem,\n" +
+      "e eu só queria, por um instante,\n" +
+      "não precisar ser forte.\n\n" +
+      "Se você me ouvir chamar,\n" +
+      "mesmo que minha voz mal atravesse o silêncio,\n" +
+      "você virá para mais perto?\n\n" +
+      "Pode me prometer, ao menos uma vez,\n" +
+      "que não vai embora?\n" +
+      "Que, quando o mundo se tornar insuportável,\n" +
+      "ainda haverá um lugar nos seus braços\n" +
+      "onde eu possa esquecer o medo de perder você?\n\n" +
+      "Deite-se comigo.\n" +
+      "Não precisa dizer nada.\n" +
+      "Apenas fique.\n" +
+      "Talvez, se eu puder sentir sua presença,\n" +
+      "meus fantasmas finalmente adormeçam.\n\n" +
+      "Porque, quando você está aqui,\n" +
+      "o medo já não parece tão grande,\n" +
+      "e até a escuridão aprende\n" +
+      "a não me assustar tanto.\n\n" +
+      "Agora, por favor,\n" +
+      "não esconda sua alma de mim.\n" +
+      "Deixe-me conhecer até aquilo que você teme revelar.\n" +
+      "Não precisa fingir que está tudo bem.\n" +
+      "Eu também tenho minhas ruínas,\n" +
+      "e, ainda assim,\n" +
+      "há espaço em mim para acolher as suas.\n\n" +
+      "Olhe para mim.\n" +
+      "Aqui estou.\n" +
+      "Mesmo em meus dias mais sombrios,\n" +
+      "ainda há uma parte de mim\n" +
+      "que deseja ser abrigo para você.\n\n" +
+      "Então, se ainda puder me ouvir,\n" +
+      "venha…\n" +
+      "e faça meu coração descansar desse choro.\n\n" +
+      "Haverá outros dias.\n" +
+      "Dias mais gentis,\n" +
+      "manhãs que não doerão tanto,\n" +
+      "um futuro que ainda não sabemos nomear.\n\n" +
+      "Dias para você.\n" +
+      "Dias para mim.\n" +
+      "Dias que, quem sabe,\n" +
+      "a vida ainda nos permitirá chamar de nossos.",
+    excerpt:
+      "Deite-se comigo. Não precisa dizer nada. Apenas fique. Talvez, se eu puder sentir sua presença, meus fantasmas finalmente adormeçam.",
+    cover_url: null,
+    published_at: "2026-12-25T00:00:00.000Z",
+    is_demo: false,
+  },
+  {
     id: "00000000-0000-4000-8000-000000000006",
     slug: "nem-todo-abismo-esta-sob-a-agua",
     title: "Nem Todo Abismo Está Sob a Água.",
