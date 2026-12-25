@@ -15,6 +15,28 @@ export type LocalPublication = {
 
 export const publications: LocalPublication[] = [
   {
+    id: "00000000-0000-4000-8000-000000000006",
+    slug: "nem-todo-abismo-esta-sob-a-agua",
+    title: "Nem Todo Abismo Está Sob a Água.",
+    category: "poemas",
+    content:
+      "Há abismos que nem o oceano seria capaz de esconder.\n\n" +
+      "Podemos descer milhares de metros, atravessar águas onde a luz jamais existiu, descobrir criaturas que parecem ter sido concebidas por um pesadelo. Podemos mapear o desconhecido, dar nomes ao que nos assusta e fingir que, uma vez descoberto, nada mais nos surpreende.\n\n" +
+      "Mas a mente humana não se deixa cartografar.\n\n" +
+      "Há pensamentos que nem mesmo aquele que os carrega consegue compreender. Memórias enterradas que continuam respirando sob a superfície, desejos que jamais ousariam confessar, e partes de si que permanecem desconhecidas até que alguma circunstância cruel as desperte.\n\n" +
+      "O oceano tem profundidade, mas não intenção.\n" +
+      "A mente, por outro lado, pode esconder verdades, fabricar ilusões e destruir silenciosamente aquele que acredita conhecê-la.\n\n" +
+      "Talvez seja por isso que nunca devemos confiar inteiramente naquilo que vemos. Nem nos outros. Nem em nós mesmos.\n\n" +
+      "Porque existem lugares onde a luz não alcança.\n\n" +
+      "E o mais assustador é que alguns deles não estão sob o mar.\n\n" +
+      "Estão dentro de nós.",
+    excerpt:
+      "Há abismos que nem o oceano seria capaz de esconder. E o mais assustador é que alguns deles não estão sob o mar — estão dentro de nós.",
+    cover_url: null,
+    published_at: "2026-12-25T00:00:00.000Z",
+    is_demo: false,
+  },
+  {
     id: "00000000-0000-4000-8000-000000000005",
     slug: "a-calmaria-que-me-afogou",
     title: "A Calmaria Que Me Afogou",

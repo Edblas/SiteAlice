@@ -74,6 +74,9 @@ export function Footer() {
       <span className="ornament">✦</span>
       <div className="footer-right">
         <Link to="/arquivo">Explorar o acervo ↗</Link>
+        <a href="https://www.instagram.com/alicepetrecca7" target="_blank" rel="noreferrer">
+          Instagram ↗
+        </a>
         <small>© {new Date().getFullYear()} Alice Petrecca</small>
       </div>
     </footer>
