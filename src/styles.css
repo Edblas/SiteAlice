@@ -617,6 +617,13 @@ img {
   color: var(--rose);
   margin-top: 32px;
 }
+.about-social {
+  display: flex;
+  width: fit-content;
+  margin-top: 28px;
+  gap: 20px;
+  padding: 15px 22px;
+}
 .quote-section {
   background: var(--secondary);
   text-align: center;

@@ -175,6 +175,14 @@ function Home() {
           <Link to="/sobre" className="text-link">
             Um pouco sobre mim <span>↗</span>
           </Link>
+          <a
+            href="https://www.instagram.com/alicepetrecca7"
+            target="_blank"
+            rel="noreferrer"
+            className="outline-button about-social"
+          >
+            SEGUIR NO INSTAGRAM <span>↗</span>
+          </a>
           <div className="signature">Alice Petrecca</div>
         </div>
       </section>
