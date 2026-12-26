@@ -15,6 +15,32 @@ export type LocalPublication = {
 
 export const publications: LocalPublication[] = [
   {
+    id: "00000000-0000-4000-8000-000000000009",
+    slug: "o-que-restou-do-teu-para-sempre",
+    title: "O que restou do teu para sempre",
+    category: "poemas",
+    content:
+      "Eu não sei partir de você.\n\n" +
+      "Talvez esse tenha sido o meu maior erro: acreditar que algumas promessas eram fortes o suficiente para sobreviver ao tempo, que certas palavras, quando pronunciadas com ternura, carregavam consigo alguma espécie de eternidade.\n\n" +
+      "Mas o tempo passou. E você também.\n\n" +
+      "Agora, resta-me aprender a habitar os lugares onde sua presença costumava existir. Há noites em que a ausência parece ocupar mais espaço do que o próprio quarto, e a saudade, que antes me aquecia, tornou-se um peso que já não sei onde depositar.\n\n" +
+      "Perdoe-me por não saber me despedir. Nunca ensaiei essa possibilidade. Em minha ingenuidade, pensei que o seu para sempre não tivesse prazo de validade.\n\n" +
+      "Demorei a compreender que nem toda intensidade é amor. Às vezes, somos apenas o entusiasmo passageiro de alguém que ainda não aprendeu a permanecer.\n\n" +
+      "E você foi assim: como um fogo de artifício. Tão bonito enquanto acontecia, tão breve depois de iluminar o céu.\n\n" +
+      "Tenho tentado seguir em frente. Digo a mim mesma que passou, que algumas histórias não precisam de um desfecho para terminar. Mas as lembranças possuem uma crueldade particular: sempre encontram um caminho de volta, mesmo quando todas as portas parecem fechadas.\n\n" +
+      "Não espero mais respostas. Talvez porque tenha chorado o suficiente para compreender que existem silêncios que já são uma resposta.\n\n" +
+      "Ainda assim, há algo que me inquieta: depois de tanto tempo, por que você continua sendo a parte de mim que não consigo alcançar?\n\n" +
+      "Quis acreditar que não havia arrependimentos, que tudo poderia simplesmente se dissolver com o vento frio, sem deixar vestígios. Mas deixei uma pequena fresta aberta, e por ela ainda entram todas as coisas que tentei esquecer.\n\n" +
+      "Hoje compreendo que, quando finalmente aprendi a enxergar quem você era, já era tarde demais.\n\n" +
+      "E talvez seja essa a parte mais triste: não ter perdido apenas alguém que amei, mas também a pessoa que fui enquanto acreditava que você ficaria.\n\n" +
+      "Estou aprendendo a me despedir, embora uma parte de mim ainda espere que você se lembre do caminho de volta.",
+    excerpt:
+      "Não espero mais respostas. Talvez porque tenha chorado o suficiente para compreender que existem silêncios que já são uma resposta.",
+    cover_url: null,
+    published_at: "2026-12-25T00:00:00.000Z",
+    is_demo: false,
+  },
+  {
     id: "00000000-0000-4000-8000-000000000008",
     slug: "o-futuro-que-nao-chegou-a-ser-nosso",
     title: "O futuro que não chegou a ser nosso",
